@@ -111,8 +111,8 @@ SoftwareSerial is used on D10/D11 so the normal USB serial (Serial Monitor) stay
 
 ## 8. Screenshots and simulation links
 
-- Circuit 1 (Wokwi) link: _add link_
-- Circuit 2 (Tinkercad) link: _add link_
+- Circuit 1 (Wokwi) link: https://wokwi.com/projects/482669255783467009
+- Circuit 2 (Tinkercad) link: https://www.tinkercad.com/things/4usPqFKyGEe/editel?sharecode=ozNlOvN9dB_yN7lebtADpGZ0htzlSk3ibkx9RJISQHs
 - Screenshots: _add to a `screenshots/` folder_
 
 ## 9. Repository structure
