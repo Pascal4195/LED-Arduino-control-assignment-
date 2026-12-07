@@ -1,18 +1,50 @@
-# Switch-to-LED Control with Arduino (Wokwi and Tinkercad Simulation)
+# Switch-to-LED Truth Table Control with Arduino (Wokwi and Tinkercad Simulation)
 
 **Author:** Praise Ndukwe, B.Eng Mechatronics Engineering, AFIT Kaduna
-**Course:** _MCT423_
+**Course:** _(add course code)_
 
 ## 1. Overview
 
-This project builds and simulates two input/output control circuits:
+This project builds and simulates two input/output control circuits. In both, four slide switches control four LEDs following a truth table:
 
-1. **Circuit 1 (Wokwi): single Arduino.** Four slide switches directly control four LEDs on one Arduino Uno.
-2. **Circuit 2 (Tinkercad Circuits): two Arduinos.** Arduino A reads four slide switches and a light sensor. Arduino B drives four LEDs. A sends the switch states to B over a serial wire, and B mirrors them on its LEDs.
+- **SW1** turns **all four** LEDs ON.
+- **SW2** turns **LED1 and LED2** ON.
+- **SW3** turns **LED3 and LED4** ON (a different pair from SW2).
+- **SW4** turns **all** LEDs OFF. It has priority over the other three switches.
 
-Both circuits were built by hand in the simulators (no imported circuit files).
+1. **Circuit 1 (Wokwi): single Arduino.** One Arduino Uno reads the switches and drives the LEDs.
+2. **Circuit 2 (Tinkercad Circuits): two Arduinos.** Arduino A reads the four switches and a light sensor and sends them over a serial wire. Arduino B receives them, applies the truth table, and drives the LEDs.
 
-## 2. Tools used
+Both circuits were built by hand in the simulators.
+
+## 2. Truth table
+
+Switch ON = 1, LED ON = 1. LED1 and LED2 always match, and LED3 and LED4 always match.
+
+Logic:
+- LED1 = LED2 = (SW1 OR SW2) AND NOT SW4
+- LED3 = LED4 = (SW1 OR SW3) AND NOT SW4
+
+| SW1 | SW2 | SW3 | SW4 | LED1 | LED2 | LED3 | LED4 |
+|---|---|---|---|---|---|---|---|
+| 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 1 | 0 | 0 | 0 | 1 | 1 | 1 | 1 |
+| 0 | 1 | 0 | 0 | 1 | 1 | 0 | 0 |
+| 1 | 1 | 0 | 0 | 1 | 1 | 1 | 1 |
+| 0 | 0 | 1 | 0 | 0 | 0 | 1 | 1 |
+| 1 | 0 | 1 | 0 | 1 | 1 | 1 | 1 |
+| 0 | 1 | 1 | 0 | 1 | 1 | 1 | 1 |
+| 1 | 1 | 1 | 0 | 1 | 1 | 1 | 1 |
+| 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| 0 | 1 | 0 | 1 | 0 | 0 | 0 | 0 |
+| 1 | 1 | 0 | 1 | 0 | 0 | 0 | 0 |
+| 0 | 0 | 1 | 1 | 0 | 0 | 0 | 0 |
+| 1 | 0 | 1 | 1 | 0 | 0 | 0 | 0 |
+| 0 | 1 | 1 | 1 | 0 | 0 | 0 | 0 |
+| 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 |
+
+## 3. Tools used
 
 | Tool | Used for | Link |
 |---|---|---|
@@ -22,7 +54,7 @@ Both circuits were built by hand in the simulators (no imported circuit files).
 
 Wokwi runs one Arduino per project, which is why circuit 2 was built in Tinkercad.
 
-## 3. Components
+## 4. Components
 
 | Part | Circuit 1 | Circuit 2 |
 |---|---|---|
@@ -33,25 +65,29 @@ Wokwi runs one Arduino per project, which is why circuit 2 was built in Tinkerca
 | Photoresistor | - | 1 (on Arduino A) |
 | 10 kohm resistor | - | 1 (sensor divider, on Arduino A) |
 
-## 4. Circuit 1: step-by-step build (Wokwi)
+## 5. Circuit 1: step-by-step build (Wokwi)
 
 1. Open wokwi.com, choose **New Project**, then **Arduino Uno**.
 2. Add 4 slide switches, 4 LEDs and 4 resistors with the blue **+** button. Set each resistor to 220.
 3. **Switches:** connect each switch's middle pin to the Arduino pin below, and its pin 1 to GND. Leave pin 3 empty.
 4. **LEDs:** connect each Arduino pin below to one end of a resistor, the other end of the resistor to the LED anode (A), and the LED cathode (C) to GND.
 5. Replace the default code with `circuit1/sketch.ino`.
-6. Press **Start** and test.
+6. Press **Start** and test against the truth table.
 
-| Channel | Switch (middle pin) | LED (via 220 ohm) |
-|---|---|---|
-| 1 | D2 | D8 |
-| 2 | D3 | D9 |
-| 3 | D4 | D10 |
-| 4 | D5 | D11 |
+| Item | Arduino pin |
+|---|---|
+| SW1 (all ON) | D2 |
+| SW2 (LED1 + LED2) | D3 |
+| SW3 (LED3 + LED4) | D4 |
+| SW4 (all OFF) | D5 |
+| LED1 | D8 |
+| LED2 | D9 |
+| LED3 | D10 |
+| LED4 | D11 |
 
 The switches use `INPUT_PULLUP`, so a pin reads LOW when its switch connects it to GND. That means "ON" is the GND side of the switch. No external pull-up resistors are needed.
 
-## 5. Circuit 2: step-by-step build (Tinkercad)
+## 6. Circuit 2: step-by-step build (Tinkercad)
 
 1. In Tinkercad, choose **Create, then Circuit**.
 2. Place **2 Arduino Uno R3** boards. Call them **A** (transmitter) and **B** (receiver).
@@ -61,8 +97,8 @@ The switches use `INPUT_PULLUP`, so a pin reads LOW when its switch connects it 
 
 | Item | Connection |
 |---|---|
-| Switch 1-4, middle pin | D2, D3, D4, D5 |
-| Switch 1-4, side pin | GND |
+| SW1-SW4, middle pin | D2, D3, D4, D5 |
+| SW1-SW4, side pin | GND |
 | Photoresistor, leg 1 | 5V |
 | Photoresistor, leg 2 | A0 and one end of the 10 kohm resistor |
 | 10 kohm resistor, other end | GND |
@@ -71,15 +107,17 @@ The switches use `INPUT_PULLUP`, so a pin reads LOW when its switch connects it 
 
 | Item | Connection |
 |---|---|
-| D2, D3, D4, D5 | each through a 220 ohm resistor to an LED anode |
+| D2, D3, D4, D5 (LED1 to LED4) | each through a 220 ohm resistor to an LED anode |
 | LED cathodes | GND |
 
-**Link between the boards**
+**Link between the boards** (hardware serial)
 
 | From | To |
 |---|---|
-| A: D11 (TX) | B: D10 (RX) |
+| A: **TX (D1)** | B: **RX (D0)** |
 | A: GND | B: GND (common ground is required) |
+
+TX always goes to RX. Connecting TX to TX will not work.
 
 **Code:** open **Code, then Text**, pick each Arduino in the dropdown at the top of the code panel, and paste:
 
@@ -88,34 +126,40 @@ The switches use `INPUT_PULLUP`, so a pin reads LOW when its switch connects it 
 
 Open B's **Serial Monitor**, then press **Start Simulation**.
 
-## 6. How circuit 2 works
+## 7. How circuit 2 works
 
 Arduino A builds one text line, for example `1010,512`, and sends it at 9600 baud every 100 ms:
 
-- the four digits are the states of switches 1-4 (`1` = ON),
+- the four digits are the states of SW1-SW4 (`1` = ON),
 - the number after the comma is the light-sensor reading (0-1023).
 
-Arduino B reads each line, checks the format, sets LED 1-4 to match, and prints the switch string and sensor value (marked DARK or BRIGHT) on its serial monitor. If B receives nothing for 1 second, it turns all LEDs off and prints `LINK LOST`, so a broken link is never shown as a live state.
+Arduino B reads each line, checks the format, applies the truth table to set LED1-LED4, and prints the switch string, LED pattern and sensor value (marked DARK or BRIGHT) on its serial monitor. If B receives nothing for 1 second, it turns all LEDs off and prints `LINK LOST`, so a broken link is never shown as a live state.
 
-SoftwareSerial is used on D10/D11 so the normal USB serial (Serial Monitor) stays free for debugging.
+The link uses the Arduino's built-in hardware serial port (D1 TX and D0 RX). Arduino A prints nothing else, because anything it prints would travel down the wire.
 
-## 7. Test results
+## 8. Test results
 
 | Test | Expected | Result |
 |---|---|---|
 | Circuit 1: all switches OFF | all LEDs OFF | _fill in_ |
-| Circuit 1: switch 3 ON | only LED 3 ON | _fill in_ |
-| Circuit 2: switches 1 and 4 ON on A | LED 1 and 4 ON on B | _fill in_ |
+| Circuit 1: SW1 only | all LEDs ON | _fill in_ |
+| Circuit 1: SW2 only | LED1, LED2 ON | _fill in_ |
+| Circuit 1: SW3 only | LED3, LED4 ON | _fill in_ |
+| Circuit 1: SW1 + SW4 | all LEDs OFF | _fill in_ |
+| Circuit 2: SW1 only | all LEDs ON on B | _fill in_ |
+| Circuit 2: SW2 only | LED1, LED2 ON on B | _fill in_ |
+| Circuit 2: SW3 only | LED3, LED4 ON on B | _fill in_ |
+| Circuit 2: SW4 with others ON | all LEDs OFF on B | _fill in_ |
 | Circuit 2: change light level | B prints new value and DARK/BRIGHT | _fill in_ |
-| Circuit 2: remove D11 to D10 wire | B LEDs OFF, `LINK LOST` | _fill in_ |
+| Circuit 2: remove the TX to RX wire | B LEDs OFF, `LINK LOST` | _fill in_ |
 
-## 8. Screenshots and simulation links
+## 9. Screenshots and simulation links
 
-- Circuit 1 (Wokwi) link: https://wokwi.com/projects/482669255783467009
-- Circuit 2 (Tinkercad) link: https://www.tinkercad.com/things/4usPqFKyGEe/editel?sharecode=ozNlOvN9dB_yN7lebtADpGZ0htzlSk3ibkx9RJISQHs
-- Screenshots: _added to a `screenshots/` folder.
+- Circuit 1 (Wokwi) link: _add link_
+- Circuit 2 (Tinkercad) link: _add link_
+- Screenshots: _add to a `screenshots/` folder_
 
-## 9. Repository structure
+## 10. Repository structure
 
 ```
 switch-led-link/
@@ -127,9 +171,9 @@ switch-led-link/
     └── receiver/receiver.ino
 ```
 
-## 10. Troubleshooting
+## 11. Troubleshooting
 
 - **LED stays off:** check the LED direction (anode toward the resistor) and the GND connection.
 - **Switch seems inverted:** expected with `INPUT_PULLUP`; ON is the GND side.
-- **Receiver shows nothing:** confirm A's D11 goes to B's D10 and that both GNDs are joined.
+- **Receiver shows nothing:** confirm A's TX (D1) goes to B's RX (D0), that both GNDs are joined, and that each Arduino has its own code (A: transmitter, B: receiver).
 - **Sensor always reads the same value:** check that the 10 kohm resistor goes to GND and that the junction goes to A0.
