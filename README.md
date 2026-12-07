@@ -1,7 +1,7 @@
 # Switch-to-LED Truth Table Control with Arduino (Wokwi and Tinkercad Simulation)
 
 **Author:** Praise Ndukwe, B.Eng Mechatronics Engineering, AFIT Kaduna
-**Course:** _(add course code)_
+**Course:** _MCT423_
 
 ## 1. Overview
 
@@ -155,9 +155,9 @@ The link uses the Arduino's built-in hardware serial port (D1 TX and D0 RX). Ard
 
 ## 9. Screenshots and simulation links
 
-- Circuit 1 (Wokwi) link: _add link_
-- Circuit 2 (Tinkercad) link: _add link_
-- Screenshots: _add to a `screenshots/` folder_
+- Circuit 1 (Wokwi) link: https://wokwi.com/projects/482669255783467009
+- Circuit 2 (Tinkercad) link: https://www.tinkercad.com/things/4usPqFKyGEe-switch-led-link-/editel?returnTo=https%3A%2F%2Fwww.tinkercad.com%2Fthings%2F4usPqFKyGEe-smashing-bruticus-rottis&sharecode=ozNlOvN9dB_yN7lebtADpGZ0htzlSk3ibkx9RJISQHs
+- Screenshots: _added to a `screenshots/` folder_
 
 ## 10. Repository structure
 
